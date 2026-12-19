@@ -1,0 +1,81 @@
+{
+  "Default tactic": {
+    "prefix": ["default_tactic", "tactic"],
+    "description": "The line for proofs/Lib.antt that tries every goal you haven't proven (GUIDE.md, Proofs)",
+    "body": ["pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic"]
+  },
+  "Default tactic as a rule set": {
+    "prefix": ["ruleset", "default_tactic ruleset"],
+    "description": "auto plus lemmas for the default tactic (skills/rattle/SKILL.md)",
+    "body": ["pub ruleset default_tactic = (auto, ${1:append-nil, append_assoc})"]
+  },
+  "proofs/Lib.antt header": {
+    "prefix": ["proofs", "proofs header"],
+    "description": "The two header lines of a proof file, and the default tactic",
+    "body": [
+      "from RattleGenerated.Prelude use ThisTarget",
+      "mod ${1:proofs} ⦃this_target : ThisTarget⦄ where",
+      "",
+      "from Rattle.core.specs.Lemmas.Auto use auto",
+      "use Rattle.${2:CRATE}.crate.needs as needs",
+      "",
+      "pub ruleset default_tactic = (auto${3:, append_assoc})",
+      "$0"
+    ]
+  },
+  "proofs/Invariants.antt header": {
+    "prefix": ["invariants", "invariants header"],
+    "body": [
+      "from RattleGenerated.Prelude use ThisTarget",
+      "mod invariants ⦃this_target : ThisTarget⦄ where",
+      "",
+      "from Rattle.${1:CRATE}.crate.given use ${2:f}-given",
+      "$0"
+    ]
+  },
+  "Loop invariant": {
+    "prefix": ["loopinv", "invariant"],
+    "description": "A function's loop invariant and measure, in proofs/Invariants.antt (REFERENCE.md, A loop)",
+    "body": [
+      "abbrev pub ${1:f} {𝓁} : $1-given {𝓁, _}",
+      "$1 = record {",
+      "  loop-${2:i} = λ now. ${3:now.$2 ≤ length now.items.now};",
+      "  loop-$2-measure = λ now. ${4:length now.items - now.$2};",
+      "}"
+    ]
+  },
+  "Answer a goal": {
+    "prefix": ["answer", "goal answer"],
+    "description": "Answer one goal that the tactic leaves",
+    "body": [
+      "pub ${1:f}-${2:returns} {𝓁} : needs.$1-$2-goal {𝓁}",
+      "$1-$2 known = ${0:grind_qf}"
+    ]
+  },
+  "Answer every goal of a function": {
+    "prefix": ["needs", "answer all"],
+    "body": [
+      "pub ${1:f} {𝓁} : needs.$1-needs {𝓁}",
+      "$1 = record { ${2:returns} = λ known. ${0:grind_qf} }"
+    ]
+  },
+  "Split on an if": {
+    "prefix": "elimif",
+    "body": ["elim known.if-${1:x-y}.branch [ inl way ↦ ${2:grind_qf} | inr way ↦ ${3:grind_qf} ]"]
+  },
+  "Lemma by induction on a list": {
+    "prefix": "lemma",
+    "body": [
+      "pub ${1:name} : (${2:xs} : List ℕ) → ${3:P}",
+      "$1 [] = ${4:refl}",
+      "$1 (x ∷ rest) = ${0:grind ($1 rest)}"
+    ]
+  },
+  "abbrev pub spec": {
+    "prefix": "abbrev",
+    "body": [
+      "abbrev pub ${1:name} : ${2:ℕ → ℕ → ℕ}",
+      "$1 ${3:x y} = ${0:cond (ltb x y) y x}"
+    ]
+  }
+}

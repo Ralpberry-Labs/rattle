@@ -1,0 +1,40 @@
+Where each fixture comes from.
+
+Real compiler output, copied unchanged from the repository's expected-output tests
+(rattle/tests/errors/BUILD.bazel compares the compiler's stderr with these files):
+
+  indices.stderr     rattle/tests/errors/indices.stderr
+  bodies.stderr      rattle/tests/errors/bodies.stderr          (has "note: ... at PATH:LINE:COL")
+  unimported.stderr  rattle/tests/errors/bindings/unimported.stderr  (has "note: you may mean ...")
+  syntax.stderr      rattle/tests/errors/syntax.stderr          (one- and two-digit line margins)
+
+Reconstructed reports of open goals. The repository keeps no complete expected output for these;
+its tests (rattle/tests/prover/refusals.sh, printing.sh, paths.sh) grep for fragments. Each file
+below is assembled from those fragments and the format strings that print them:
+
+  - header: rattle/compiler/cli/rattle/src/sources.rt, Error::Unanswered / Error::TacticFailed
+      "`{}` has goals that proofs/ doesn't answer\n{goals}" and "... that its tactic doesn't prove"
+  - excerpt and the four-space indent of later lines: sources.rt `diagnostic`, rattle/compiler/cli/src/render.rt
+  - facts: rattle/compiler/proving/proof-terms/src/terms/text/known.rt, `entry_text` (two spaces per
+      depth, from 1) and `changes_text` ("  -- no longer known: NAME" before a goal's new facts)
+  - goal lines: rattle/compiler/proving/proof-terms/src/terms/text.rt
+      "goal {name}{line} : {text}\n{hint}" with line = ", line N"
+  - hints "  -- ...", "if a goal is false, ...", "answer each goal in proofs/, like this:":
+      rattle/compiler/proving/prover/src/generated/answers.rt
+  - skeleton lines "  pub NAME {..} : ..NAME-goal {..}": generated/skeletons.rt; printing.sh strips six
+      spaces from them (`s/^      //`), which confirms 4 + 2
+  - "NAME passes its trial...": rattle/bazel/dev.bzl
+  - quoted fragments:
+      refusals.sh:192-195  "has goals that proofs/ doesn't answer", "no longer known: if-a-eq0",
+                           "goal returns-then-a-eq0, line 1",
+                           "goal returns, line 2 : ⟦a < result⟧ where a = args.a, result = args.a + 1"
+      refusals.sh:289-290  "has goals that its tactic doesn't prove", "goal overflow_add-result, line 1",
+                           "found 1 error", "if a goal is false, fix the code"
+      printing.sh:37-40    "size-height : args.size.old.height < (2 ^ 16)"
+      paths.sh:44          an AnTT error located at "Lib.antt:5"
+      examples/zlib and exprc/README.md:69  "goal returns : ⟦result ≡ twin.interpret expr.now⟧" (no line)
+
+  unanswered.txt   a whole `bazel run //...:app.dev` session with two goals and the text to paste
+  tactic.txt       a report from a crate whose default tactic leaves a goal, an AnTT error in proofs/,
+                   a goal with no line, and a Bazel ERROR line
+  passes.txt       a passing trial

@@ -1,0 +1,4 @@
+INFO: Analyzed target //tests/programs/vec/vec:vec.dev (0 packages loaded, 0 targets configured).
+INFO: Build completed successfully, 1 total action
+INFO: Running command line: bazel-bin/tests/programs/vec/vec/vec.dev --only push
+vec passes its trial, given --only push. Only a build checks the rest, and gives a verdict.

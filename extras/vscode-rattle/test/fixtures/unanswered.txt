@@ -1,0 +1,23 @@
+INFO: Analyzed target //tests/prover/app:app.dev (0 packages loaded, 0 targets configured).
+INFO: Found 1 target...
+Target //tests/prover/app:app.dev up-to-date:
+  bazel-bin/tests/prover/app/app.dev
+INFO: Build completed successfully, 1 total action
+INFO: Running command line: bazel-bin/tests/prover/app/app.dev
+error: `f` has goals that proofs/ doesn't answer
+ --> tests/prover/app/src/main.rt:1:1
+  |
+1 | fn f(a: u8) -> u8 ensures { a < result } { if a == 0 { return 1; }
+  | ^
+      args : { a : ℕ; }
+      ranges : { a : args.a < (2 ^ 8); }
+      if-a-eq0 : { is : args.a ≡ 0; }
+    goal returns-then-a-eq0, line 1 : ⟦a < result⟧ where a = args.a, result = 1
+      -- no longer known: if-a-eq0
+      sum : { result : ℕ; is : sum.result ≡ args.a + 1; range : sum.result < (2 ^ 8); }
+    goal returns, line 2 : ⟦a < result⟧ where a = args.a, result = args.a + 1
+    answer each goal in proofs/, like this:
+      pub f-returns-then-a-eq0 {𝓁} : needs.f-returns-then-a-eq0-goal {𝓁}
+      f-returns-then-a-eq0 known = ..
+
+found 1 error

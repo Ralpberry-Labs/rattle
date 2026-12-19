@@ -1,5 +1,8 @@
 # Rattle
 
+> [!NOTE]
+> **This fork** adds [extras](extras/README.md): a VS Code extension for `.rt` files, an MCP server that runs the proving loop for AI agents, and a checker for stale AnTT caches.
+
 Research preview. Not maintained and not accepting contributions.
 
 > [!WARNING]

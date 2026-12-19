@@ -1,0 +1,874 @@
+>// Modified by Anthropic, 2026-12-14
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.rattle comment.line.double-slash.rattle
+>
+>//! Reads the input as bits, the lowest of each byte first.
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.rattle comment.line.documentation.rattle
+>
+>use bytes::load64;
+#^^^ source.rattle storage.modifier.rattle
+#   ^^^^^^ source.rattle
+#         ^^ source.rattle keyword.operator.namespace.rattle
+#           ^^^^^^ source.rattle
+#                 ^ source.rattle punctuation.terminator.rattle
+>
+>/// The next `count` bits are the low bits of `word`, and the byte at `next` follows them.
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.rattle comment.line.documentation.rattle
+>/// Above them, `word` may hold some more of the input, and then zeros.
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.rattle comment.line.documentation.rattle
+>#[derive(Clone, Copy)]
+#^ source.rattle meta.attribute.rattle punctuation.definition.attribute.rattle
+# ^ source.rattle meta.attribute.rattle punctuation.brackets.attribute.rattle
+#  ^^^^^^ source.rattle meta.attribute.rattle entity.name.function.attribute.rattle
+#        ^ source.rattle meta.attribute.rattle punctuation.attribute.rattle
+#         ^^^^^ source.rattle meta.attribute.rattle
+#              ^ source.rattle meta.attribute.rattle punctuation.attribute.rattle
+#               ^^^^^ source.rattle meta.attribute.rattle
+#                    ^ source.rattle meta.attribute.rattle punctuation.attribute.rattle
+#                     ^ source.rattle meta.attribute.rattle punctuation.brackets.attribute.rattle
+>pub struct Bits {
+#^^^ source.rattle storage.modifier.rattle
+#   ^ source.rattle
+#    ^^^^^^ source.rattle storage.type.rattle
+#          ^ source.rattle
+#           ^^^^ source.rattle entity.name.type.rattle
+#               ^ source.rattle
+#                ^ source.rattle punctuation.brackets.rattle
+>    pub word: u64,
+#^^^^ source.rattle
+#    ^^^ source.rattle storage.modifier.rattle
+#       ^^^^^ source.rattle
+#            ^ source.rattle punctuation.separator.rattle
+#             ^ source.rattle
+#              ^^^ source.rattle entity.name.type.primitive.rattle
+#                 ^ source.rattle punctuation.separator.rattle
+>    pub count: u64,
+#^^^^ source.rattle
+#    ^^^ source.rattle storage.modifier.rattle
+#       ^^^^^^ source.rattle
+#             ^ source.rattle punctuation.separator.rattle
+#              ^ source.rattle
+#               ^^^ source.rattle entity.name.type.primitive.rattle
+#                  ^ source.rattle punctuation.separator.rattle
+>    pub next: usize,
+#^^^^ source.rattle
+#    ^^^ source.rattle storage.modifier.rattle
+#       ^^^^^ source.rattle
+#            ^ source.rattle punctuation.separator.rattle
+#             ^ source.rattle
+#              ^^^^^ source.rattle entity.name.type.primitive.rattle
+#                   ^ source.rattle punctuation.separator.rattle
+>}
+#^ source.rattle punctuation.brackets.rattle
+>
+>impl Bits {
+#^^^^ source.rattle storage.type.rattle
+#    ^ source.rattle
+#     ^^^^ source.rattle entity.name.type.rattle
+#         ^ source.rattle
+#          ^ source.rattle punctuation.brackets.rattle
+>    /// Loads 64 bits, and counts at least 56 of them.
+#^^^^ source.rattle
+#    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.rattle comment.line.documentation.rattle
+>    #[inline(always)]
+#^^^^ source.rattle
+#    ^ source.rattle meta.attribute.rattle punctuation.definition.attribute.rattle
+#     ^ source.rattle meta.attribute.rattle punctuation.brackets.attribute.rattle
+#      ^^^^^^ source.rattle meta.attribute.rattle entity.name.function.attribute.rattle
+#            ^ source.rattle meta.attribute.rattle punctuation.attribute.rattle
+#             ^^^^^^ source.rattle meta.attribute.rattle
+#                   ^ source.rattle meta.attribute.rattle punctuation.attribute.rattle
+#                    ^ source.rattle meta.attribute.rattle punctuation.brackets.attribute.rattle
+>    pub fn refill(self, input: &[u8]) -> Bits
+#^^^^ source.rattle
+#    ^^^ source.rattle storage.modifier.rattle
+#       ^ source.rattle
+#        ^^ source.rattle storage.type.function.rattle
+#          ^ source.rattle
+#           ^^^^^^ source.rattle entity.name.function.rattle
+#                 ^ source.rattle punctuation.brackets.rattle
+#                  ^^^^ source.rattle variable.language.self.rattle
+#                      ^ source.rattle punctuation.separator.rattle
+#                       ^^^^^^ source.rattle
+#                             ^ source.rattle punctuation.separator.rattle
+#                              ^ source.rattle
+#                               ^ source.rattle keyword.operator.rattle
+#                                ^ source.rattle punctuation.brackets.rattle
+#                                 ^^ source.rattle entity.name.type.primitive.rattle
+#                                   ^ source.rattle punctuation.brackets.rattle
+#                                    ^ source.rattle punctuation.brackets.rattle
+#                                     ^ source.rattle
+#                                      ^^ source.rattle keyword.operator.arrow.rattle
+#                                        ^ source.rattle
+#                                         ^^^^ source.rattle entity.name.type.rattle
+>        requires reads { specs.Reads input.now self 0 }
+#^^^^^^^^ source.rattle
+#        ^^^^^^^^ source.rattle meta.clause.rattle keyword.other.contract.rattle
+#                ^ source.rattle meta.clause.rattle
+#                 ^^^^^ source.rattle meta.clause.rattle entity.name.label.clause.rattle
+#                      ^ source.rattle meta.clause.rattle
+#                       ^ source.rattle meta.clause.rattle punctuation.section.clause.begin.rattle
+#                        ^^^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                               ^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt entity.name.type.antt
+#                                    ^^^^^^^^^^^^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                                                    ^ source.rattle meta.clause.rattle meta.embedded.block.antt constant.numeric.antt
+#                                                     ^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                                                      ^ source.rattle meta.clause.rattle punctuation.section.clause.end.rattle
+>        requires inside { self.next + 8 ≤ length input.now }
+#^^^^^^^^ source.rattle
+#        ^^^^^^^^ source.rattle meta.clause.rattle keyword.other.contract.rattle
+#                ^ source.rattle meta.clause.rattle
+#                 ^^^^^^ source.rattle meta.clause.rattle entity.name.label.clause.rattle
+#                       ^ source.rattle meta.clause.rattle
+#                        ^ source.rattle meta.clause.rattle punctuation.section.clause.begin.rattle
+#                         ^^^^^^^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                                    ^ source.rattle meta.clause.rattle meta.embedded.block.antt keyword.operator.antt
+#                                     ^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                                      ^ source.rattle meta.clause.rattle meta.embedded.block.antt constant.numeric.antt
+#                                       ^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                                        ^ source.rattle meta.clause.rattle meta.embedded.block.antt keyword.operator.antt
+#                                         ^^^^^^^^^^^^^^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                                                           ^ source.rattle meta.clause.rattle punctuation.section.clause.end.rattle
+>        ensures reads { specs.Reads input.now result 64 }
+#^^^^^^^^ source.rattle
+#        ^^^^^^^ source.rattle meta.clause.rattle keyword.other.contract.rattle
+#               ^ source.rattle meta.clause.rattle
+#                ^^^^^ source.rattle meta.clause.rattle entity.name.label.clause.rattle
+#                     ^ source.rattle meta.clause.rattle
+#                      ^ source.rattle meta.clause.rattle punctuation.section.clause.begin.rattle
+#                       ^^^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                              ^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt entity.name.type.antt
+#                                   ^^^^^^^^^^^^^^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                                                     ^^ source.rattle meta.clause.rattle meta.embedded.block.antt constant.numeric.antt
+#                                                       ^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                                                        ^ source.rattle meta.clause.rattle punctuation.section.clause.end.rattle
+>        ensures stays { specs.position result ≡ specs.position self }
+#^^^^^^^^ source.rattle
+#        ^^^^^^^ source.rattle meta.clause.rattle keyword.other.contract.rattle
+#               ^ source.rattle meta.clause.rattle
+#                ^^^^^ source.rattle meta.clause.rattle entity.name.label.clause.rattle
+#                     ^ source.rattle meta.clause.rattle
+#                      ^ source.rattle meta.clause.rattle punctuation.section.clause.begin.rattle
+#                       ^^^^^^^^^^^^^^^^^^^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                                              ^ source.rattle meta.clause.rattle meta.embedded.block.antt keyword.operator.antt
+#                                               ^^^^^^^^^^^^^^^^^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                                                                    ^ source.rattle meta.clause.rattle punctuation.section.clause.end.rattle
+>        ensures full { 56 ≤ result.count }
+#^^^^^^^^ source.rattle
+#        ^^^^^^^ source.rattle meta.clause.rattle keyword.other.contract.rattle
+#               ^ source.rattle meta.clause.rattle
+#                ^^^^ source.rattle meta.clause.rattle entity.name.label.clause.rattle
+#                    ^ source.rattle meta.clause.rattle
+#                     ^ source.rattle meta.clause.rattle punctuation.section.clause.begin.rattle
+#                      ^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                       ^^ source.rattle meta.clause.rattle meta.embedded.block.antt constant.numeric.antt
+#                         ^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                          ^ source.rattle meta.clause.rattle meta.embedded.block.antt keyword.operator.antt
+#                           ^^^^^^^^^^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                                         ^ source.rattle meta.clause.rattle punctuation.section.clause.end.rattle
+>    {
+#^^^^ source.rattle
+#    ^ source.rattle punctuation.brackets.rattle
+>        Bits {
+#^^^^^^^^ source.rattle
+#        ^^^^ source.rattle entity.name.type.rattle
+#            ^ source.rattle
+#             ^ source.rattle punctuation.brackets.rattle
+>            word: self.word | load64(input, self.next) << self.count,
+#^^^^^^^^^^^^^^^^ source.rattle
+#                ^ source.rattle punctuation.separator.rattle
+#                 ^ source.rattle
+#                  ^^^^ source.rattle variable.language.self.rattle
+#                      ^ source.rattle punctuation.accessor.rattle
+#                       ^^^^^ source.rattle
+#                            ^ source.rattle keyword.operator.rattle
+#                             ^ source.rattle
+#                              ^^^^^^ source.rattle entity.name.function.call.rattle
+#                                    ^ source.rattle punctuation.brackets.rattle
+#                                     ^^^^^ source.rattle
+#                                          ^ source.rattle punctuation.separator.rattle
+#                                           ^ source.rattle
+#                                            ^^^^ source.rattle variable.language.self.rattle
+#                                                ^ source.rattle punctuation.accessor.rattle
+#                                                 ^^^^ source.rattle
+#                                                     ^ source.rattle punctuation.brackets.rattle
+#                                                      ^ source.rattle
+#                                                       ^^ source.rattle keyword.operator.rattle
+#                                                         ^ source.rattle
+#                                                          ^^^^ source.rattle variable.language.self.rattle
+#                                                              ^ source.rattle punctuation.accessor.rattle
+#                                                               ^^^^^ source.rattle
+#                                                                    ^ source.rattle punctuation.separator.rattle
+>            count: self.count | 56,
+#^^^^^^^^^^^^^^^^^ source.rattle
+#                 ^ source.rattle punctuation.separator.rattle
+#                  ^ source.rattle
+#                   ^^^^ source.rattle variable.language.self.rattle
+#                       ^ source.rattle punctuation.accessor.rattle
+#                        ^^^^^^ source.rattle
+#                              ^ source.rattle keyword.operator.rattle
+#                               ^ source.rattle
+#                                ^^ source.rattle constant.numeric.rattle
+#                                  ^ source.rattle punctuation.separator.rattle
+>            next: self.next + ((self.count ^ 63) >> 3) as usize,
+#^^^^^^^^^^^^^^^^ source.rattle
+#                ^ source.rattle punctuation.separator.rattle
+#                 ^ source.rattle
+#                  ^^^^ source.rattle variable.language.self.rattle
+#                      ^ source.rattle punctuation.accessor.rattle
+#                       ^^^^^ source.rattle
+#                            ^ source.rattle keyword.operator.rattle
+#                             ^ source.rattle
+#                              ^ source.rattle punctuation.brackets.rattle
+#                               ^ source.rattle punctuation.brackets.rattle
+#                                ^^^^ source.rattle variable.language.self.rattle
+#                                    ^ source.rattle punctuation.accessor.rattle
+#                                     ^^^^^^ source.rattle
+#                                           ^ source.rattle keyword.operator.rattle
+#                                            ^ source.rattle
+#                                             ^^ source.rattle constant.numeric.rattle
+#                                               ^ source.rattle punctuation.brackets.rattle
+#                                                ^ source.rattle
+#                                                 ^^ source.rattle keyword.operator.rattle
+#                                                   ^ source.rattle
+#                                                    ^ source.rattle constant.numeric.rattle
+#                                                     ^ source.rattle punctuation.brackets.rattle
+#                                                      ^ source.rattle
+#                                                       ^^ source.rattle storage.modifier.rattle
+#                                                         ^ source.rattle
+#                                                          ^^^^^ source.rattle entity.name.type.primitive.rattle
+#                                                               ^ source.rattle punctuation.separator.rattle
+>        }
+#^^^^^^^^ source.rattle
+#        ^ source.rattle punctuation.brackets.rattle
+>    }
+#^^^^ source.rattle
+#    ^ source.rattle punctuation.brackets.rattle
+>
+>    /// The same anywhere. It loads zeros past the end of the input, and doesn't count them.
+#^^^^ source.rattle
+#    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.rattle comment.line.documentation.rattle
+>    #[inline(always)]
+#^^^^ source.rattle
+#    ^ source.rattle meta.attribute.rattle punctuation.definition.attribute.rattle
+#     ^ source.rattle meta.attribute.rattle punctuation.brackets.attribute.rattle
+#      ^^^^^^ source.rattle meta.attribute.rattle entity.name.function.attribute.rattle
+#            ^ source.rattle meta.attribute.rattle punctuation.attribute.rattle
+#             ^^^^^^ source.rattle meta.attribute.rattle
+#                   ^ source.rattle meta.attribute.rattle punctuation.attribute.rattle
+#                    ^ source.rattle meta.attribute.rattle punctuation.brackets.attribute.rattle
+>    pub fn fill(self, input: &[u8]) -> Bits
+#^^^^ source.rattle
+#    ^^^ source.rattle storage.modifier.rattle
+#       ^ source.rattle
+#        ^^ source.rattle storage.type.function.rattle
+#          ^ source.rattle
+#           ^^^^ source.rattle entity.name.function.rattle
+#               ^ source.rattle punctuation.brackets.rattle
+#                ^^^^ source.rattle variable.language.self.rattle
+#                    ^ source.rattle punctuation.separator.rattle
+#                     ^^^^^^ source.rattle
+#                           ^ source.rattle punctuation.separator.rattle
+#                            ^ source.rattle
+#                             ^ source.rattle keyword.operator.rattle
+#                              ^ source.rattle punctuation.brackets.rattle
+#                               ^^ source.rattle entity.name.type.primitive.rattle
+#                                 ^ source.rattle punctuation.brackets.rattle
+#                                  ^ source.rattle punctuation.brackets.rattle
+#                                   ^ source.rattle
+#                                    ^^ source.rattle keyword.operator.arrow.rattle
+#                                      ^ source.rattle
+#                                       ^^^^ source.rattle entity.name.type.rattle
+>        requires { specs.Reads input.now self 0 }
+#^^^^^^^^ source.rattle
+#        ^^^^^^^^ source.rattle meta.clause.rattle keyword.other.contract.rattle
+#                ^ source.rattle meta.clause.rattle
+#                 ^ source.rattle meta.clause.rattle punctuation.section.clause.begin.rattle
+#                  ^^^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                         ^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt entity.name.type.antt
+#                              ^^^^^^^^^^^^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                                              ^ source.rattle meta.clause.rattle meta.embedded.block.antt constant.numeric.antt
+#                                               ^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                                                ^ source.rattle meta.clause.rattle punctuation.section.clause.end.rattle
+>        ensures reads { specs.Reads input.now result 64 }
+#^^^^^^^^ source.rattle
+#        ^^^^^^^ source.rattle meta.clause.rattle keyword.other.contract.rattle
+#               ^ source.rattle meta.clause.rattle
+#                ^^^^^ source.rattle meta.clause.rattle entity.name.label.clause.rattle
+#                     ^ source.rattle meta.clause.rattle
+#                      ^ source.rattle meta.clause.rattle punctuation.section.clause.begin.rattle
+#                       ^^^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                              ^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt entity.name.type.antt
+#                                   ^^^^^^^^^^^^^^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                                                     ^^ source.rattle meta.clause.rattle meta.embedded.block.antt constant.numeric.antt
+#                                                       ^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                                                        ^ source.rattle meta.clause.rattle punctuation.section.clause.end.rattle
+>        ensures stays { specs.position result ≡ specs.position self }
+#^^^^^^^^ source.rattle
+#        ^^^^^^^ source.rattle meta.clause.rattle keyword.other.contract.rattle
+#               ^ source.rattle meta.clause.rattle
+#                ^^^^^ source.rattle meta.clause.rattle entity.name.label.clause.rattle
+#                     ^ source.rattle meta.clause.rattle
+#                      ^ source.rattle meta.clause.rattle punctuation.section.clause.begin.rattle
+#                       ^^^^^^^^^^^^^^^^^^^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                                              ^ source.rattle meta.clause.rattle meta.embedded.block.antt keyword.operator.antt
+#                                               ^^^^^^^^^^^^^^^^^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                                                                    ^ source.rattle meta.clause.rattle punctuation.section.clause.end.rattle
+>        ensures full { 56 ≤ result.count ⊎ (result.next ≡ length input.now) }
+#^^^^^^^^ source.rattle
+#        ^^^^^^^ source.rattle meta.clause.rattle keyword.other.contract.rattle
+#               ^ source.rattle meta.clause.rattle
+#                ^^^^ source.rattle meta.clause.rattle entity.name.label.clause.rattle
+#                    ^ source.rattle meta.clause.rattle
+#                     ^ source.rattle meta.clause.rattle punctuation.section.clause.begin.rattle
+#                      ^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                       ^^ source.rattle meta.clause.rattle meta.embedded.block.antt constant.numeric.antt
+#                         ^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                          ^ source.rattle meta.clause.rattle meta.embedded.block.antt keyword.operator.antt
+#                           ^^^^^^^^^^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                                         ^ source.rattle meta.clause.rattle meta.embedded.block.antt keyword.operator.antt
+#                                          ^^^^^^^^^^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                                                        ^ source.rattle meta.clause.rattle meta.embedded.block.antt keyword.operator.antt
+#                                                         ^^^^^^^^^^^^^^^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                                                                            ^ source.rattle meta.clause.rattle punctuation.section.clause.end.rattle
+>    {
+#^^^^ source.rattle
+#    ^ source.rattle punctuation.brackets.rattle
+>        if input.len() - self.next >= 8 {
+#^^^^^^^^ source.rattle
+#        ^^ source.rattle keyword.control.rattle
+#          ^^^^^^ source.rattle
+#                ^ source.rattle punctuation.accessor.rattle
+#                 ^^^ source.rattle entity.name.function.call.rattle
+#                    ^ source.rattle punctuation.brackets.rattle
+#                     ^ source.rattle punctuation.brackets.rattle
+#                      ^ source.rattle
+#                       ^ source.rattle keyword.operator.rattle
+#                        ^ source.rattle
+#                         ^^^^ source.rattle variable.language.self.rattle
+#                             ^ source.rattle punctuation.accessor.rattle
+#                              ^^^^^ source.rattle
+#                                   ^^ source.rattle keyword.operator.comparison.rattle
+#                                     ^ source.rattle
+#                                      ^ source.rattle constant.numeric.rattle
+#                                       ^ source.rattle
+#                                        ^ source.rattle punctuation.brackets.rattle
+>            self.refill(input)
+#^^^^^^^^^^^^ source.rattle
+#            ^^^^ source.rattle variable.language.self.rattle
+#                ^ source.rattle punctuation.accessor.rattle
+#                 ^^^^^^ source.rattle entity.name.function.call.rattle
+#                       ^ source.rattle punctuation.brackets.rattle
+#                        ^^^^^ source.rattle
+#                             ^ source.rattle punctuation.brackets.rattle
+>        } else {
+#^^^^^^^^ source.rattle
+#        ^ source.rattle punctuation.brackets.rattle
+#         ^ source.rattle
+#          ^^^^ source.rattle keyword.control.rattle
+#              ^ source.rattle
+#               ^ source.rattle punctuation.brackets.rattle
+>            self.fill_last(input)
+#^^^^^^^^^^^^ source.rattle
+#            ^^^^ source.rattle variable.language.self.rattle
+#                ^ source.rattle punctuation.accessor.rattle
+#                 ^^^^^^^^^ source.rattle entity.name.function.call.rattle
+#                          ^ source.rattle punctuation.brackets.rattle
+#                           ^^^^^ source.rattle
+#                                ^ source.rattle punctuation.brackets.rattle
+>        }
+#^^^^^^^^ source.rattle
+#        ^ source.rattle punctuation.brackets.rattle
+>    }
+#^^^^ source.rattle
+#    ^ source.rattle punctuation.brackets.rattle
+>
+>    #[inline(never)]
+#^^^^ source.rattle
+#    ^ source.rattle meta.attribute.rattle punctuation.definition.attribute.rattle
+#     ^ source.rattle meta.attribute.rattle punctuation.brackets.attribute.rattle
+#      ^^^^^^ source.rattle meta.attribute.rattle entity.name.function.attribute.rattle
+#            ^ source.rattle meta.attribute.rattle punctuation.attribute.rattle
+#             ^^^^^ source.rattle meta.attribute.rattle
+#                  ^ source.rattle meta.attribute.rattle punctuation.attribute.rattle
+#                   ^ source.rattle meta.attribute.rattle punctuation.brackets.attribute.rattle
+>    fn fill_last(self, input: &[u8]) -> Bits
+#^^^^ source.rattle
+#    ^^ source.rattle storage.type.function.rattle
+#      ^ source.rattle
+#       ^^^^^^^^^ source.rattle entity.name.function.rattle
+#                ^ source.rattle punctuation.brackets.rattle
+#                 ^^^^ source.rattle variable.language.self.rattle
+#                     ^ source.rattle punctuation.separator.rattle
+#                      ^^^^^^ source.rattle
+#                            ^ source.rattle punctuation.separator.rattle
+#                             ^ source.rattle
+#                              ^ source.rattle keyword.operator.rattle
+#                               ^ source.rattle punctuation.brackets.rattle
+#                                ^^ source.rattle entity.name.type.primitive.rattle
+#                                  ^ source.rattle punctuation.brackets.rattle
+#                                   ^ source.rattle punctuation.brackets.rattle
+#                                    ^ source.rattle
+#                                     ^^ source.rattle keyword.operator.arrow.rattle
+#                                       ^ source.rattle
+#                                        ^^^^ source.rattle entity.name.type.rattle
+>        requires reads { specs.Reads input.now self 0 }
+#^^^^^^^^ source.rattle
+#        ^^^^^^^^ source.rattle meta.clause.rattle keyword.other.contract.rattle
+#                ^ source.rattle meta.clause.rattle
+#                 ^^^^^ source.rattle meta.clause.rattle entity.name.label.clause.rattle
+#                      ^ source.rattle meta.clause.rattle
+#                       ^ source.rattle meta.clause.rattle punctuation.section.clause.begin.rattle
+#                        ^^^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                               ^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt entity.name.type.antt
+#                                    ^^^^^^^^^^^^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                                                    ^ source.rattle meta.clause.rattle meta.embedded.block.antt constant.numeric.antt
+#                                                     ^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                                                      ^ source.rattle meta.clause.rattle punctuation.section.clause.end.rattle
+>        requires last { length input.now < self.next + 8 }
+#^^^^^^^^ source.rattle
+#        ^^^^^^^^ source.rattle meta.clause.rattle keyword.other.contract.rattle
+#                ^ source.rattle meta.clause.rattle
+#                 ^^^^ source.rattle meta.clause.rattle entity.name.label.clause.rattle
+#                     ^ source.rattle meta.clause.rattle
+#                      ^ source.rattle meta.clause.rattle punctuation.section.clause.begin.rattle
+#                       ^^^^^^^^^^^^^^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                                         ^ source.rattle meta.clause.rattle meta.embedded.block.antt keyword.operator.antt
+#                                          ^^^^^^^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                                                     ^ source.rattle meta.clause.rattle meta.embedded.block.antt keyword.operator.antt
+#                                                      ^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                                                       ^ source.rattle meta.clause.rattle meta.embedded.block.antt constant.numeric.antt
+#                                                        ^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                                                         ^ source.rattle meta.clause.rattle punctuation.section.clause.end.rattle
+>        ensures reads { specs.Reads input.now result 64 }
+#^^^^^^^^ source.rattle
+#        ^^^^^^^ source.rattle meta.clause.rattle keyword.other.contract.rattle
+#               ^ source.rattle meta.clause.rattle
+#                ^^^^^ source.rattle meta.clause.rattle entity.name.label.clause.rattle
+#                     ^ source.rattle meta.clause.rattle
+#                      ^ source.rattle meta.clause.rattle punctuation.section.clause.begin.rattle
+#                       ^^^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                              ^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt entity.name.type.antt
+#                                   ^^^^^^^^^^^^^^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                                                     ^^ source.rattle meta.clause.rattle meta.embedded.block.antt constant.numeric.antt
+#                                                       ^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                                                        ^ source.rattle meta.clause.rattle punctuation.section.clause.end.rattle
+>        ensures stays { specs.position result ≡ specs.position self }
+#^^^^^^^^ source.rattle
+#        ^^^^^^^ source.rattle meta.clause.rattle keyword.other.contract.rattle
+#               ^ source.rattle meta.clause.rattle
+#                ^^^^^ source.rattle meta.clause.rattle entity.name.label.clause.rattle
+#                     ^ source.rattle meta.clause.rattle
+#                      ^ source.rattle meta.clause.rattle punctuation.section.clause.begin.rattle
+#                       ^^^^^^^^^^^^^^^^^^^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                                              ^ source.rattle meta.clause.rattle meta.embedded.block.antt keyword.operator.antt
+#                                               ^^^^^^^^^^^^^^^^^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                                                                    ^ source.rattle meta.clause.rattle punctuation.section.clause.end.rattle
+>        ensures full { 56 ≤ result.count ⊎ (result.next ≡ length input.now) }
+#^^^^^^^^ source.rattle
+#        ^^^^^^^ source.rattle meta.clause.rattle keyword.other.contract.rattle
+#               ^ source.rattle meta.clause.rattle
+#                ^^^^ source.rattle meta.clause.rattle entity.name.label.clause.rattle
+#                    ^ source.rattle meta.clause.rattle
+#                     ^ source.rattle meta.clause.rattle punctuation.section.clause.begin.rattle
+#                      ^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                       ^^ source.rattle meta.clause.rattle meta.embedded.block.antt constant.numeric.antt
+#                         ^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                          ^ source.rattle meta.clause.rattle meta.embedded.block.antt keyword.operator.antt
+#                           ^^^^^^^^^^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                                         ^ source.rattle meta.clause.rattle meta.embedded.block.antt keyword.operator.antt
+#                                          ^^^^^^^^^^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                                                        ^ source.rattle meta.clause.rattle meta.embedded.block.antt keyword.operator.antt
+#                                                         ^^^^^^^^^^^^^^^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                                                                            ^ source.rattle meta.clause.rattle punctuation.section.clause.end.rattle
+>    {
+#^^^^ source.rattle
+#    ^ source.rattle punctuation.brackets.rattle
+>        let mut last = [0; 8];
+#^^^^^^^^ source.rattle
+#        ^^^ source.rattle storage.type.rattle
+#           ^ source.rattle
+#            ^^^ source.rattle storage.modifier.rattle
+#               ^^^^^^ source.rattle
+#                     ^ source.rattle keyword.operator.rattle
+#                      ^ source.rattle
+#                       ^ source.rattle punctuation.brackets.rattle
+#                        ^ source.rattle constant.numeric.rattle
+#                         ^ source.rattle punctuation.terminator.rattle
+#                          ^ source.rattle
+#                           ^ source.rattle constant.numeric.rattle
+#                            ^ source.rattle punctuation.brackets.rattle
+#                             ^ source.rattle punctuation.terminator.rattle
+>        bytes::put(&mut last, 0, input.split_at(self.next).1);
+#^^^^^^^^^^^^^ source.rattle
+#             ^^ source.rattle keyword.operator.namespace.rattle
+#               ^^^ source.rattle entity.name.function.call.rattle
+#                  ^ source.rattle punctuation.brackets.rattle
+#                   ^ source.rattle keyword.operator.rattle
+#                    ^^^ source.rattle storage.modifier.rattle
+#                       ^^^^^ source.rattle
+#                            ^ source.rattle punctuation.separator.rattle
+#                             ^ source.rattle
+#                              ^ source.rattle constant.numeric.rattle
+#                               ^ source.rattle punctuation.separator.rattle
+#                                ^^^^^^ source.rattle
+#                                      ^ source.rattle punctuation.accessor.rattle
+#                                       ^^^^^^^^ source.rattle entity.name.function.call.rattle
+#                                               ^ source.rattle punctuation.brackets.rattle
+#                                                ^^^^ source.rattle variable.language.self.rattle
+#                                                    ^ source.rattle punctuation.accessor.rattle
+#                                                     ^^^^ source.rattle
+#                                                         ^ source.rattle punctuation.brackets.rattle
+#                                                          ^ source.rattle punctuation.accessor.rattle
+#                                                           ^ source.rattle constant.numeric.rattle
+#                                                            ^ source.rattle punctuation.brackets.rattle
+#                                                             ^ source.rattle punctuation.terminator.rattle
+>        let taken = (input.len() - self.next).min(((63 - self.count) / 8) as usize);
+#^^^^^^^^ source.rattle
+#        ^^^ source.rattle storage.type.rattle
+#           ^^^^^^^ source.rattle
+#                  ^ source.rattle keyword.operator.rattle
+#                   ^ source.rattle
+#                    ^ source.rattle punctuation.brackets.rattle
+#                     ^^^^^ source.rattle
+#                          ^ source.rattle punctuation.accessor.rattle
+#                           ^^^ source.rattle entity.name.function.call.rattle
+#                              ^ source.rattle punctuation.brackets.rattle
+#                               ^ source.rattle punctuation.brackets.rattle
+#                                ^ source.rattle
+#                                 ^ source.rattle keyword.operator.rattle
+#                                  ^ source.rattle
+#                                   ^^^^ source.rattle variable.language.self.rattle
+#                                       ^ source.rattle punctuation.accessor.rattle
+#                                        ^^^^ source.rattle
+#                                            ^ source.rattle punctuation.brackets.rattle
+#                                             ^ source.rattle punctuation.accessor.rattle
+#                                              ^^^ source.rattle entity.name.function.call.rattle
+#                                                 ^ source.rattle punctuation.brackets.rattle
+#                                                  ^ source.rattle punctuation.brackets.rattle
+#                                                   ^ source.rattle punctuation.brackets.rattle
+#                                                    ^^ source.rattle constant.numeric.rattle
+#                                                      ^ source.rattle
+#                                                       ^ source.rattle keyword.operator.rattle
+#                                                        ^ source.rattle
+#                                                         ^^^^ source.rattle variable.language.self.rattle
+#                                                             ^ source.rattle punctuation.accessor.rattle
+#                                                              ^^^^^ source.rattle
+#                                                                   ^ source.rattle punctuation.brackets.rattle
+#                                                                    ^ source.rattle
+#                                                                     ^ source.rattle keyword.operator.rattle
+#                                                                      ^ source.rattle
+#                                                                       ^ source.rattle constant.numeric.rattle
+#                                                                        ^ source.rattle punctuation.brackets.rattle
+#                                                                         ^ source.rattle
+#                                                                          ^^ source.rattle storage.modifier.rattle
+#                                                                            ^ source.rattle
+#                                                                             ^^^^^ source.rattle entity.name.type.primitive.rattle
+#                                                                                  ^ source.rattle punctuation.brackets.rattle
+#                                                                                   ^ source.rattle punctuation.terminator.rattle
+>        Bits {
+#^^^^^^^^ source.rattle
+#        ^^^^ source.rattle entity.name.type.rattle
+#            ^ source.rattle
+#             ^ source.rattle punctuation.brackets.rattle
+>            word: self.word | load64(&last, 0) << self.count,
+#^^^^^^^^^^^^^^^^ source.rattle
+#                ^ source.rattle punctuation.separator.rattle
+#                 ^ source.rattle
+#                  ^^^^ source.rattle variable.language.self.rattle
+#                      ^ source.rattle punctuation.accessor.rattle
+#                       ^^^^^ source.rattle
+#                            ^ source.rattle keyword.operator.rattle
+#                             ^ source.rattle
+#                              ^^^^^^ source.rattle entity.name.function.call.rattle
+#                                    ^ source.rattle punctuation.brackets.rattle
+#                                     ^ source.rattle keyword.operator.rattle
+#                                      ^^^^ source.rattle
+#                                          ^ source.rattle punctuation.separator.rattle
+#                                           ^ source.rattle
+#                                            ^ source.rattle constant.numeric.rattle
+#                                             ^ source.rattle punctuation.brackets.rattle
+#                                              ^ source.rattle
+#                                               ^^ source.rattle keyword.operator.rattle
+#                                                 ^ source.rattle
+#                                                  ^^^^ source.rattle variable.language.self.rattle
+#                                                      ^ source.rattle punctuation.accessor.rattle
+#                                                       ^^^^^ source.rattle
+#                                                            ^ source.rattle punctuation.separator.rattle
+>            count: self.count + taken as u64 * 8,
+#^^^^^^^^^^^^^^^^^ source.rattle
+#                 ^ source.rattle punctuation.separator.rattle
+#                  ^ source.rattle
+#                   ^^^^ source.rattle variable.language.self.rattle
+#                       ^ source.rattle punctuation.accessor.rattle
+#                        ^^^^^^ source.rattle
+#                              ^ source.rattle keyword.operator.rattle
+#                               ^^^^^^^ source.rattle
+#                                      ^^ source.rattle storage.modifier.rattle
+#                                        ^ source.rattle
+#                                         ^^^ source.rattle entity.name.type.primitive.rattle
+#                                            ^ source.rattle
+#                                             ^ source.rattle keyword.operator.rattle
+#                                              ^ source.rattle
+#                                               ^ source.rattle constant.numeric.rattle
+#                                                ^ source.rattle punctuation.separator.rattle
+>            next: self.next + taken,
+#^^^^^^^^^^^^^^^^ source.rattle
+#                ^ source.rattle punctuation.separator.rattle
+#                 ^ source.rattle
+#                  ^^^^ source.rattle variable.language.self.rattle
+#                      ^ source.rattle punctuation.accessor.rattle
+#                       ^^^^^ source.rattle
+#                            ^ source.rattle keyword.operator.rattle
+#                             ^^^^^^ source.rattle
+#                                   ^ source.rattle punctuation.separator.rattle
+>        }
+#^^^^^^^^ source.rattle
+#        ^ source.rattle punctuation.brackets.rattle
+>    }
+#^^^^ source.rattle
+#    ^ source.rattle punctuation.brackets.rattle
+>
+>    #[inline(always)]
+#^^^^ source.rattle
+#    ^ source.rattle meta.attribute.rattle punctuation.definition.attribute.rattle
+#     ^ source.rattle meta.attribute.rattle punctuation.brackets.attribute.rattle
+#      ^^^^^^ source.rattle meta.attribute.rattle entity.name.function.attribute.rattle
+#            ^ source.rattle meta.attribute.rattle punctuation.attribute.rattle
+#             ^^^^^^ source.rattle meta.attribute.rattle
+#                   ^ source.rattle meta.attribute.rattle punctuation.attribute.rattle
+#                    ^ source.rattle meta.attribute.rattle punctuation.brackets.attribute.rattle
+>    pub fn skip(self, count: u64) -> Bits
+#^^^^ source.rattle
+#    ^^^ source.rattle storage.modifier.rattle
+#       ^ source.rattle
+#        ^^ source.rattle storage.type.function.rattle
+#          ^ source.rattle
+#           ^^^^ source.rattle entity.name.function.rattle
+#               ^ source.rattle punctuation.brackets.rattle
+#                ^^^^ source.rattle variable.language.self.rattle
+#                    ^ source.rattle punctuation.separator.rattle
+#                     ^^^^^^ source.rattle
+#                           ^ source.rattle punctuation.separator.rattle
+#                            ^ source.rattle
+#                             ^^^ source.rattle entity.name.type.primitive.rattle
+#                                ^ source.rattle punctuation.brackets.rattle
+#                                 ^ source.rattle
+#                                  ^^ source.rattle keyword.operator.arrow.rattle
+#                                    ^ source.rattle
+#                                     ^^^^ source.rattle entity.name.type.rattle
+>        requires { count ≤ self.count × self.count < 64 }
+#^^^^^^^^ source.rattle
+#        ^^^^^^^^ source.rattle meta.clause.rattle keyword.other.contract.rattle
+#                ^ source.rattle meta.clause.rattle
+#                 ^ source.rattle meta.clause.rattle punctuation.section.clause.begin.rattle
+#                  ^^^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                         ^ source.rattle meta.clause.rattle meta.embedded.block.antt keyword.operator.antt
+#                          ^^^^^^^^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                                      ^ source.rattle meta.clause.rattle meta.embedded.block.antt keyword.operator.antt
+#                                       ^^^^^^^^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                                                   ^ source.rattle meta.clause.rattle meta.embedded.block.antt keyword.operator.antt
+#                                                    ^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                                                     ^^ source.rattle meta.clause.rattle meta.embedded.block.antt constant.numeric.antt
+#                                                       ^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                                                        ^ source.rattle meta.clause.rattle punctuation.section.clause.end.rattle
+>        ensures word { result.word ≡ self.word / 2 ^ count }
+#^^^^^^^^ source.rattle
+#        ^^^^^^^ source.rattle meta.clause.rattle keyword.other.contract.rattle
+#               ^ source.rattle meta.clause.rattle
+#                ^^^^ source.rattle meta.clause.rattle entity.name.label.clause.rattle
+#                    ^ source.rattle meta.clause.rattle
+#                     ^ source.rattle meta.clause.rattle punctuation.section.clause.begin.rattle
+#                      ^^^^^^^^^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                                   ^ source.rattle meta.clause.rattle meta.embedded.block.antt keyword.operator.antt
+#                                    ^^^^^^^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                                               ^ source.rattle meta.clause.rattle meta.embedded.block.antt keyword.operator.antt
+#                                                ^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                                                 ^ source.rattle meta.clause.rattle meta.embedded.block.antt constant.numeric.antt
+#                                                  ^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                                                   ^ source.rattle meta.clause.rattle meta.embedded.block.antt keyword.operator.antt
+#                                                    ^^^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                                                           ^ source.rattle meta.clause.rattle punctuation.section.clause.end.rattle
+>        ensures count { result.count ≡ self.count - count }
+#^^^^^^^^ source.rattle
+#        ^^^^^^^ source.rattle meta.clause.rattle keyword.other.contract.rattle
+#               ^ source.rattle meta.clause.rattle
+#                ^^^^^ source.rattle meta.clause.rattle entity.name.label.clause.rattle
+#                     ^ source.rattle meta.clause.rattle
+#                      ^ source.rattle meta.clause.rattle punctuation.section.clause.begin.rattle
+#                       ^^^^^^^^^^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                                     ^ source.rattle meta.clause.rattle meta.embedded.block.antt keyword.operator.antt
+#                                      ^^^^^^^^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                                                  ^ source.rattle meta.clause.rattle meta.embedded.block.antt keyword.operator.antt
+#                                                   ^^^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                                                          ^ source.rattle meta.clause.rattle punctuation.section.clause.end.rattle
+>        ensures next { result.next ≡ self.next }
+#^^^^^^^^ source.rattle
+#        ^^^^^^^ source.rattle meta.clause.rattle keyword.other.contract.rattle
+#               ^ source.rattle meta.clause.rattle
+#                ^^^^ source.rattle meta.clause.rattle entity.name.label.clause.rattle
+#                    ^ source.rattle meta.clause.rattle
+#                     ^ source.rattle meta.clause.rattle punctuation.section.clause.begin.rattle
+#                      ^^^^^^^^^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                                   ^ source.rattle meta.clause.rattle meta.embedded.block.antt keyword.operator.antt
+#                                    ^^^^^^^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                                               ^ source.rattle meta.clause.rattle punctuation.section.clause.end.rattle
+>        ensures reads {
+#^^^^^^^^ source.rattle
+#        ^^^^^^^ source.rattle meta.clause.rattle keyword.other.contract.rattle
+#               ^ source.rattle meta.clause.rattle
+#                ^^^^^ source.rattle meta.clause.rattle entity.name.label.clause.rattle
+#                     ^ source.rattle meta.clause.rattle
+#                      ^ source.rattle meta.clause.rattle punctuation.section.clause.begin.rattle
+>            (input : List ℕ) (n : ℕ)
+#^^^^^^^^^^^^^^^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                   ^ source.rattle meta.clause.rattle meta.embedded.block.antt keyword.operator.antt
+#                    ^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                     ^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt entity.name.type.antt
+#                         ^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                          ^ source.rattle meta.clause.rattle meta.embedded.block.antt entity.name.type.antt
+#                           ^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                                ^ source.rattle meta.clause.rattle meta.embedded.block.antt keyword.operator.antt
+#                                 ^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                                  ^ source.rattle meta.clause.rattle meta.embedded.block.antt entity.name.type.antt
+#                                   ^^ source.rattle meta.clause.rattle meta.embedded.block.antt
+>            → specs.Reads input self n
+#^^^^^^^^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#            ^ source.rattle meta.clause.rattle meta.embedded.block.antt keyword.operator.antt
+#             ^^^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                    ^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt entity.name.type.antt
+#                         ^^^^^^^^^^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt
+>            → specs.Reads input result (n - count) × (specs.position result ≡ specs.position self + count)
+#^^^^^^^^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#            ^ source.rattle meta.clause.rattle meta.embedded.block.antt keyword.operator.antt
+#             ^^^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                    ^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt entity.name.type.antt
+#                         ^^^^^^^^^^^^^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                                          ^ source.rattle meta.clause.rattle meta.embedded.block.antt keyword.operator.antt
+#                                           ^^^^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                                                   ^ source.rattle meta.clause.rattle meta.embedded.block.antt keyword.operator.antt
+#                                                    ^^^^^^^^^^^^^^^^^^^^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                                                                            ^ source.rattle meta.clause.rattle meta.embedded.block.antt keyword.operator.antt
+#                                                                             ^^^^^^^^^^^^^^^^^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                                                                                                  ^ source.rattle meta.clause.rattle meta.embedded.block.antt keyword.operator.antt
+#                                                                                                   ^^^^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt
+>        }
+#^^^^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#        ^ source.rattle meta.clause.rattle punctuation.section.clause.end.rattle
+>    {
+#^^^^ source.rattle
+#    ^ source.rattle punctuation.brackets.rattle
+>        Bits {
+#^^^^^^^^ source.rattle
+#        ^^^^ source.rattle entity.name.type.rattle
+#            ^ source.rattle
+#             ^ source.rattle punctuation.brackets.rattle
+>            word: self.word >> count,
+#^^^^^^^^^^^^^^^^ source.rattle
+#                ^ source.rattle punctuation.separator.rattle
+#                 ^ source.rattle
+#                  ^^^^ source.rattle variable.language.self.rattle
+#                      ^ source.rattle punctuation.accessor.rattle
+#                       ^^^^^ source.rattle
+#                            ^^ source.rattle keyword.operator.rattle
+#                              ^^^^^^ source.rattle
+#                                    ^ source.rattle punctuation.separator.rattle
+>            count: self.count - count,
+#^^^^^^^^^^^^^^^^^ source.rattle
+#                 ^ source.rattle punctuation.separator.rattle
+#                  ^ source.rattle
+#                   ^^^^ source.rattle variable.language.self.rattle
+#                       ^ source.rattle punctuation.accessor.rattle
+#                        ^^^^^^ source.rattle
+#                              ^ source.rattle keyword.operator.rattle
+#                               ^^^^^^ source.rattle
+#                                     ^ source.rattle punctuation.separator.rattle
+>            next: self.next,
+#^^^^^^^^^^^^^^^^ source.rattle
+#                ^ source.rattle punctuation.separator.rattle
+#                 ^ source.rattle
+#                  ^^^^ source.rattle variable.language.self.rattle
+#                      ^ source.rattle punctuation.accessor.rattle
+#                       ^^^^ source.rattle
+#                           ^ source.rattle punctuation.separator.rattle
+>        }
+#^^^^^^^^ source.rattle
+#        ^ source.rattle punctuation.brackets.rattle
+>    }
+#^^^^ source.rattle
+#    ^ source.rattle punctuation.brackets.rattle
+>
+>    /// The first byte of which no bit was taken.
+#^^^^ source.rattle
+#    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.rattle comment.line.documentation.rattle
+>    pub fn byte(self) -> usize
+#^^^^ source.rattle
+#    ^^^ source.rattle storage.modifier.rattle
+#       ^ source.rattle
+#        ^^ source.rattle storage.type.function.rattle
+#          ^ source.rattle
+#           ^^^^ source.rattle entity.name.function.rattle
+#               ^ source.rattle punctuation.brackets.rattle
+#                ^^^^ source.rattle variable.language.self.rattle
+#                    ^ source.rattle punctuation.brackets.rattle
+#                     ^ source.rattle
+#                      ^^ source.rattle keyword.operator.arrow.rattle
+#                        ^ source.rattle
+#                         ^^^^^ source.rattle entity.name.type.primitive.rattle
+>        requires { self.count ≤ self.next * 8 }
+#^^^^^^^^ source.rattle
+#        ^^^^^^^^ source.rattle meta.clause.rattle keyword.other.contract.rattle
+#                ^ source.rattle meta.clause.rattle
+#                 ^ source.rattle meta.clause.rattle punctuation.section.clause.begin.rattle
+#                  ^^^^^^^^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                              ^ source.rattle meta.clause.rattle meta.embedded.block.antt keyword.operator.antt
+#                               ^^^^^^^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                                          ^ source.rattle meta.clause.rattle meta.embedded.block.antt keyword.operator.antt
+#                                           ^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                                            ^ source.rattle meta.clause.rattle meta.embedded.block.antt constant.numeric.antt
+#                                             ^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                                              ^ source.rattle meta.clause.rattle punctuation.section.clause.end.rattle
+>        ensures { result ≡ (specs.position self + 7) / 8 }
+#^^^^^^^^ source.rattle
+#        ^^^^^^^ source.rattle meta.clause.rattle keyword.other.contract.rattle
+#               ^ source.rattle meta.clause.rattle
+#                ^ source.rattle meta.clause.rattle punctuation.section.clause.begin.rattle
+#                 ^^^^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                         ^ source.rattle meta.clause.rattle meta.embedded.block.antt keyword.operator.antt
+#                          ^^^^^^^^^^^^^^^^^^^^^^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                                                ^ source.rattle meta.clause.rattle meta.embedded.block.antt keyword.operator.antt
+#                                                 ^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                                                  ^ source.rattle meta.clause.rattle meta.embedded.block.antt constant.numeric.antt
+#                                                   ^^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                                                     ^ source.rattle meta.clause.rattle meta.embedded.block.antt keyword.operator.antt
+#                                                      ^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                                                       ^ source.rattle meta.clause.rattle meta.embedded.block.antt constant.numeric.antt
+#                                                        ^ source.rattle meta.clause.rattle meta.embedded.block.antt
+#                                                         ^ source.rattle meta.clause.rattle punctuation.section.clause.end.rattle
+>    {
+#^^^^ source.rattle
+#    ^ source.rattle punctuation.brackets.rattle
+>        self.next - (self.count / 8) as usize
+#^^^^^^^^ source.rattle
+#        ^^^^ source.rattle variable.language.self.rattle
+#            ^ source.rattle punctuation.accessor.rattle
+#             ^^^^^ source.rattle
+#                  ^ source.rattle keyword.operator.rattle
+#                   ^ source.rattle
+#                    ^ source.rattle punctuation.brackets.rattle
+#                     ^^^^ source.rattle variable.language.self.rattle
+#                         ^ source.rattle punctuation.accessor.rattle
+#                          ^^^^^^ source.rattle
+#                                ^ source.rattle keyword.operator.rattle
+#                                 ^ source.rattle
+#                                  ^ source.rattle constant.numeric.rattle
+#                                   ^ source.rattle punctuation.brackets.rattle
+#                                    ^ source.rattle
+#                                     ^^ source.rattle storage.modifier.rattle
+#                                       ^ source.rattle
+#                                        ^^^^^ source.rattle entity.name.type.primitive.rattle
+>    }
+#^^^^ source.rattle
+#    ^ source.rattle punctuation.brackets.rattle
+>}
+#^ source.rattle punctuation.brackets.rattle
+>

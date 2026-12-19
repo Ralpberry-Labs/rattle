@@ -1,0 +1,47 @@
+INFO: Invocation ID: 6f0e2c1a-0000-0000-0000-000000000000
+INFO: Analyzed target //sift:sift.dev (0 packages loaded, 0 targets configured).
+INFO: Found 1 target...
+Target //sift:sift.dev up-to-date:
+  bazel-bin/sift/sift.dev
+INFO: Elapsed time: 0.412s, Critical Path: 0.01s
+INFO: 1 process: 1 internal.
+INFO: Build completed successfully, 1 total action
+INFO: Running command line: bazel-bin/sift/sift.dev --only find
+error: `find` has goals that its tactic doesn't prove
+  --> sift/src/lib.rt:24:1
+   |
+24 | pub fn find(items: &[u32], key: u32) -> Option<usize>
+   | ^
+      args : { items : { now : List ℕ; }; key : ℕ; }
+      ranges : { items-length : length args.items.now < (2 ^ 64); key : args.key < (2 ^ 32); }
+      loop-i : { i : ℕ; invariant : (j : ℕ) → j < i → get_elem? items.now j ≢ Some key; }
+      loop-i-test : { is : loop-i.i < length args.items.now; }
+      element-items : { value : ℕ; is : get_elem? args.items.now loop-i.i ≡ Some value; }
+      if-items-i-eq-key : { branch :
+      | inl way
+          is : element-items.value ≡ args.key
+      | way
+          is : element-items.value ≢ args.key
+      }
+    goal returns-in-Some-clause-hit, line 31 : (i : ℕ) → Some loop-i.i ≡ Some i → get_elem? args.items.now i ≡ Some args.key
+      -- no longer known: element-items
+      i-2 : { result : ℕ; is : result ≡ loop-i.i + 1; }
+    goal loop-i-preserved, line 33 : (j : ℕ) → j < i-2.result → get_elem? args.items.now j ≢ Some args.key
+    goal returns-clause-miss, line 35 : (i : ℕ) → get_elem? args.items.now i ≢ Some args.key
+      -- a `usize` may have 32 bits here, unless the crate has #![targets("x86_64-linux")]
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.sift.crate.needs use find-returns-in-Some-clause-hit-goal
+      pub find-returns-in-Some-clause-hit {𝓁} : find-returns-in-Some-clause-hit-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      find-returns-in-Some-clause-hit known = grind_qf
+
+error: expected `u8`, found `bool`
+  --> sift/src/lib.rt:11:5
+   |
+11 |     true
+   |     ^^^^
+
+found 2 errors

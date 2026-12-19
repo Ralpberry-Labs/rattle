@@ -1,0 +1,83 @@
+{
+  "Function with a contract": {
+    "prefix": ["fnc", "fn contract"],
+    "description": "A function with a requires and an ensures clause (GUIDE.md, Contracts)",
+    "body": [
+      "pub fn ${1:name}(${2:x: u8}) -> ${3:u8}",
+      "    requires { ${4:x < 100} }",
+      "    ensures { ${5:result ≡ x + 1} }",
+      "{",
+      "    ${0:x + 1}",
+      "}"
+    ]
+  },
+  "Total function": {
+    "prefix": ["tfn", "total fn"],
+    "description": "A #[total] function: it never panics and it terminates",
+    "body": [
+      "#[total]",
+      "pub fn ${1:name}(${2:x: u8, y: u8}) -> ${3:u8}",
+      "    ensures { ${4:result ≡ specs.larger x y} }",
+      "{",
+      "    $0",
+      "}"
+    ]
+  },
+  "requires clause": {
+    "prefix": "requires",
+    "body": ["requires ${1:name }{ ${0:⊤} }"]
+  },
+  "ensures clause": {
+    "prefix": "ensures",
+    "body": ["ensures ${1:name }{ ${0:result ≡ _} }"]
+  },
+  "panics_only_if clause": {
+    "prefix": "panics_only_if",
+    "body": ["panics_only_if { ${0:⊥} }"]
+  },
+  "total_if clause": {
+    "prefix": "total_if",
+    "body": ["total_if { ${0:forever ≡ false} }"]
+  },
+  "Ghost import": {
+    "prefix": ["ghostuse", "ghost use"],
+    "description": "Imports AnTT names for this file's clauses",
+    "body": ["ghost { from ${1:native.List} use ${2:get_elem?} };"]
+  },
+  "Ghost field (invariant)": {
+    "prefix": "ghostfield",
+    "body": ["ghost ${1:name}: { ${0:n % 2 ≡ 0} },"]
+  },
+  "Model impl": {
+    "prefix": "model",
+    "description": "What clauses see of a type (REFERENCE.md, Invariants and models)",
+    "body": [
+      "impl Model for ${1:Type} {",
+      "    ghost Value = { ${2:ℕ} };",
+      "    ghost $1 = { ${0:λ n. n} };",
+      "}"
+    ]
+  },
+  "prove!": {
+    "prefix": "prove",
+    "description": "State a fact once for later goals, as known.prove",
+    "body": ["prove! { ${0:P} };"]
+  },
+  "Loop with a label": {
+    "prefix": "loopl",
+    "description": "A labeled loop; its invariant in proofs/Invariants.antt is the field of that name",
+    "body": [
+      "'${1:scan}: while ${2:i < items.len()} {",
+      "    $0",
+      "}"
+    ]
+  },
+  "Crate header": {
+    "prefix": ["targets", "crate header"],
+    "body": ["#![targets(\"x86_64-linux\")]", "$0"]
+  },
+  "Rust dialect": {
+    "prefix": "dialect",
+    "body": ["#![dialect(Rust)]", "$0"]
+  }
+}

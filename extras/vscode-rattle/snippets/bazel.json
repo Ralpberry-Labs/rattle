@@ -1,0 +1,25 @@
+{
+  "rattle_library": {
+    "prefix": ["rattle_library", "rlib"],
+    "description": "A Rattle library crate in BUILD.bazel (GUIDE.md, Setting up a crate)",
+    "body": [
+      "load(\"@rattle//bazel:rules.bzl\", \"rattle_library\")",
+      "",
+      "rattle_library(",
+      "    name = \"${1:name}\",",
+      "    deps = [\"@rattle//library/std\"],",
+      ")"
+    ]
+  },
+  "rattle_binary": {
+    "prefix": ["rattle_binary", "rbin"],
+    "body": [
+      "load(\"@rattle//bazel:rules.bzl\", \"rattle_binary\")",
+      "",
+      "rattle_binary(",
+      "    name = \"${1:program}\",",
+      "    deps = [\"@rattle//library/std\"],",
+      ")"
+    ]
+  }
+}

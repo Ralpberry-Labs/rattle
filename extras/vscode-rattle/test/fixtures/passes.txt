@@ -1,0 +1,2 @@
+INFO: Running command line: bazel-bin/tests/programs/vec/app/app.dev
+app passes its trial. Only a build checks the rest, and gives a verdict.

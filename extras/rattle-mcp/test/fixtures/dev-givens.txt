@@ -1,0 +1,29 @@
+INFO: Running command line: bazel-bin/app/app.dev
+error: `f` has goals that proofs/ doesn't answer
+ --> main.rt:1:1
+  |
+1 | #[total] fn f<T>(it: &T, a: &u8) { while *a > 9 {} }
+  |          ^
+    given loop-a : (now : f-at-loop-a) → Type 𝓁
+      -- f-loop-a-measure generics is { args : { a : ℕ; }; it : generics.T.Value; a : ℕ; }
+      -- each loop's invariant is ⊤ until Invariants.antt gives these
+      args : { it : { now : generics.T.Value; }; a : { now : ℕ; }; }
+      ranges : { a : args.a.now < (2 ^ 8); }
+    goal loop-a-smaller, line 1 : f-loop-a-measure generics now-2 < f-loop-a-measure generics now
+    give those in proofs/Invariants.antt, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod invariants ⦃this_target : ThisTarget⦄ where
+      from Rattle.app.crate.given use f-given
+      abbrev pub f {𝓁} : (T : _) → f-given {𝓁, _} T
+      f T = record { loop-a = ..; loop-a-measure = ..; }
+    to have the default tactic try every goal, put this line in proofs/Lib.antt:
+      pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+    or answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.app.crate.needs use f-loop-a-smaller-goal
+      pub f-loop-a-smaller {𝓁} : (T : _) → f-loop-a-smaller-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      f-loop-a-smaller T known = grind_qf
+
+found 1 error

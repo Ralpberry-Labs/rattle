@@ -1,0 +1,26 @@
+error: `f` has goals that its tactic doesn't prove
+  --> tests/prover/app/src/lib.rt:12:1
+   |
+12 | pub fn f(a: u8) -> u8 { let half = a / 2 + 1; half + a }
+   | ^
+      args : { a : ℕ; }
+      half : { result : ℕ; is : half.result ≡ args.a / 2 + 1; }
+    goal overflow_add-result, line 12 : ⟦half + a < 2 ^ 8⟧
+      -- grind_qf: the goal does not follow from what it read
+      -- a = 200, half = 101
+    goal returns : ⟦result ≡ twin.interpret expr.now⟧
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      pub f-overflow_add-result {𝓁} : needs.f-overflow_add-result-goal {𝓁}
+      f-overflow_add-result known = ..
+
+error: expected type ℕ, but this has type ℤ
+ --> tests/prover/app/proofs/Lib.antt:5:16
+  |
+5 | pub user {𝓁} : user-needs {𝓁} = λ x. x
+  |                ^^^^^^^^^^
+
+error: the program calls no foreign function, so it takes no `--image`
+
+ERROR: /home/me/rattle/tests/prover/app/BUILD.bazel:3:13: Checking the theorem of //tests/prover/app:app failed: (Exit 1): rattle failed: error executing command
+found 3 errors
