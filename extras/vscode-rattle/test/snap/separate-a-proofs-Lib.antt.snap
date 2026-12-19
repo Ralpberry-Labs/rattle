@@ -1,0 +1,207 @@
+>-- Copyright 2026 Anthropic PBC
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.antt comment.line.double-dash.antt
+>-- SPDX-License-Identifier: Apache-2.0
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.antt comment.line.double-dash.antt
+>
+>from RattleGenerated.Prelude use ThisTarget
+#^^^^ source.antt keyword.control.antt
+#    ^ source.antt
+#     ^^^^^^^^^^^^^^^ source.antt entity.name.type.antt
+#                    ^ source.antt
+#                     ^^^^^^^ source.antt entity.name.type.antt
+#                            ^ source.antt
+#                             ^^^ source.antt keyword.control.antt
+#                                ^ source.antt
+#                                 ^^^^^^^^^^ source.antt entity.name.type.antt
+>mod proofs ⦃this_target : ThisTarget⦄ where
+#^^^ source.antt keyword.control.antt
+#   ^^^^^^^^^^^^^^^^^^^^^ source.antt
+#                        ^ source.antt keyword.operator.antt
+#                         ^ source.antt
+#                          ^^^^^^^^^^ source.antt entity.name.type.antt
+#                                    ^^ source.antt
+#                                      ^^^^^ source.antt keyword.control.antt
+>
+>use Rattle.a.crate.needs as needs
+#^^^ source.antt keyword.control.antt
+#   ^ source.antt
+#    ^^^^^^ source.antt entity.name.type.antt
+#          ^^^^^^^^^^^^^^^ source.antt
+#                         ^^ source.antt keyword.control.antt
+#                           ^^^^^^^ source.antt
+>from Rattle.a.contracts use pause-future-Hidden
+#^^^^ source.antt keyword.control.antt
+#    ^ source.antt
+#     ^^^^^^ source.antt entity.name.type.antt
+#           ^^^^^^^^^^^^^ source.antt
+#                        ^^^ source.antt keyword.control.antt
+#                           ^^^^^^^^^^^^^^^^^^^^^ source.antt
+>from std.Logic use inl, inr
+#^^^^ source.antt keyword.control.antt
+#    ^^^^^ source.antt
+#         ^^^^^ source.antt entity.name.type.antt
+#              ^ source.antt
+#               ^^^ source.antt keyword.control.antt
+#                  ^^^^^^^^^^ source.antt
+>from std.Path use refl
+#^^^^ source.antt keyword.control.antt
+#    ^^^^^ source.antt
+#         ^^^^ source.antt entity.name.type.antt
+#             ^ source.antt
+#              ^^^ source.antt keyword.control.antt
+#                 ^^^^^^ source.antt
+>
+>pub best {𝓁} : (generics : _) → needs.best-needs {𝓁} generics
+#^^^ source.antt keyword.control.antt
+#   ^ source.antt
+#    ^^^^ source.antt entity.name.function.antt
+#        ^^^^^^ source.antt
+#              ^ source.antt keyword.operator.antt
+#               ^^^^^^^^^^^ source.antt
+#                          ^ source.antt keyword.operator.antt
+#                           ^ source.antt
+#                            ^ source.antt keyword.operator.antt
+#                             ^^ source.antt
+#                               ^ source.antt keyword.operator.antt
+#                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.antt
+>best _ = record {
+#^^^^^ source.antt
+#     ^ source.antt keyword.operator.antt
+#      ^ source.antt
+#       ^ source.antt keyword.operator.antt
+#        ^ source.antt
+#         ^^^^^^ source.antt keyword.control.antt
+#               ^^^ source.antt
+>  score-ends = λ _ both. both.0;
+#^^^^^^^^^^^^^ source.antt
+#             ^ source.antt keyword.operator.antt
+#              ^ source.antt
+#               ^ source.antt keyword.control.antt
+#                ^ source.antt
+#                 ^ source.antt keyword.operator.antt
+#                  ^^^^^^^^^^^^^^^ source.antt
+>  score-allowed = λ _. inl;
+#^^^^^^^^^^^^^^^^ source.antt
+#                ^ source.antt keyword.operator.antt
+#                 ^ source.antt
+#                  ^ source.antt keyword.control.antt
+#                   ^ source.antt
+#                    ^ source.antt keyword.operator.antt
+#                     ^^^^^^^ source.antt
+>  score-2-ends = λ _ both. both.1;
+#^^^^^^^^^^^^^^^ source.antt
+#               ^ source.antt keyword.operator.antt
+#                ^ source.antt
+#                 ^ source.antt keyword.control.antt
+#                  ^ source.antt
+#                   ^ source.antt keyword.operator.antt
+#                    ^^^^^^^^^^^^^^^ source.antt
+>  score-2-allowed = λ _. inr;
+#^^^^^^^^^^^^^^^^^^ source.antt
+#                  ^ source.antt keyword.operator.antt
+#                   ^ source.antt
+#                    ^ source.antt keyword.control.antt
+#                     ^ source.antt
+#                      ^ source.antt keyword.operator.antt
+#                       ^^^^^^^ source.antt
+>  returns = λ known. grind_qf;
+#^^^^^^^^^^ source.antt
+#          ^ source.antt keyword.operator.antt
+#           ^ source.antt
+#            ^ source.antt keyword.control.antt
+#             ^^^^^^^^^^^^^^^^^^ source.antt
+>}
+#^^ source.antt
+>
+>pub max {𝓁} : needs.max-needs {𝓁}
+#^^^ source.antt keyword.control.antt
+#   ^ source.antt
+#    ^^^ source.antt entity.name.function.antt
+#       ^^^^^^ source.antt
+#             ^ source.antt keyword.operator.antt
+#              ^^^^^^^^^^^^^^^^^^^^^^ source.antt
+>max = record { returns = λ known. elim known.if-x-y.branch [ inl way ↦ grind_qf | inr way ↦ grind_qf ] }
+#^^^^ source.antt
+#    ^ source.antt keyword.operator.antt
+#     ^ source.antt
+#      ^^^^^^ source.antt keyword.control.antt
+#            ^^^^^^^^^^^ source.antt
+#                       ^ source.antt keyword.operator.antt
+#                        ^ source.antt
+#                         ^ source.antt keyword.control.antt
+#                          ^^^^^^^^ source.antt
+#                                  ^^^^ source.antt keyword.control.antt
+#                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.antt
+#                                                                     ^ source.antt keyword.operator.antt
+#                                                                      ^^^^^^^^^^ source.antt
+#                                                                                ^ source.antt keyword.operator.antt
+#                                                                                 ^^^^^^^^^ source.antt
+#                                                                                          ^ source.antt keyword.operator.antt
+#                                                                                           ^^^^^^^^^^^^^^ source.antt
+>
+>pub impl-Tally-new {𝓁} : needs.impl-Tally-new-needs {𝓁}
+#^^^ source.antt keyword.control.antt
+#   ^ source.antt
+#    ^^^^^^^^^^^^^^ source.antt entity.name.function.antt
+#                  ^^^^^^ source.antt
+#                        ^ source.antt keyword.operator.antt
+#                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.antt
+>impl-Tally-new = record { returns = λ _. refl }
+#^^^^^^^^^^^^^^^ source.antt
+#               ^ source.antt keyword.operator.antt
+#                ^ source.antt
+#                 ^^^^^^ source.antt keyword.control.antt
+#                       ^^^^^^^^^^^ source.antt
+#                                  ^ source.antt keyword.operator.antt
+#                                   ^ source.antt
+#                                    ^ source.antt keyword.control.antt
+#                                     ^ source.antt
+#                                      ^ source.antt keyword.operator.antt
+#                                       ^^^^^^^^^ source.antt
+>
+>pub impl-Tally-count {𝓁} : needs.impl-Tally-count-needs {𝓁}
+#^^^ source.antt keyword.control.antt
+#   ^ source.antt
+#    ^^^^^^^^^^^^^^^^ source.antt entity.name.function.antt
+#                    ^^^^^^ source.antt
+#                          ^ source.antt keyword.operator.antt
+#                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.antt
+>impl-Tally-count = record { returns = λ known. grind_qf }
+#^^^^^^^^^^^^^^^^^ source.antt
+#                 ^ source.antt keyword.operator.antt
+#                  ^ source.antt
+#                   ^^^^^^ source.antt keyword.control.antt
+#                         ^^^^^^^^^^^ source.antt
+#                                    ^ source.antt keyword.operator.antt
+#                                     ^ source.antt
+#                                      ^ source.antt keyword.control.antt
+#                                       ^^^^^^^^^^^^^^^^^^^ source.antt
+>
+>pub ready {𝓁} : ⦃hidden : pause-future-Hidden {𝓁}⦄ → needs.ready-needs {𝓁}
+#^^^ source.antt keyword.control.antt
+#   ^ source.antt
+#    ^^^^^ source.antt entity.name.function.antt
+#         ^^^^^^ source.antt
+#               ^ source.antt keyword.operator.antt
+#                ^^^^^^^^^ source.antt
+#                         ^ source.antt keyword.operator.antt
+#                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.antt
+#                                                     ^ source.antt keyword.operator.antt
+#                                                      ^^^^^^^^^^^^^^^^^^^^^^^^ source.antt
+>ready = record { returns = λ _. record { lower = refl } }
+#^^^^^^ source.antt
+#      ^ source.antt keyword.operator.antt
+#       ^ source.antt
+#        ^^^^^^ source.antt keyword.control.antt
+#              ^^^^^^^^^^^ source.antt
+#                         ^ source.antt keyword.operator.antt
+#                          ^ source.antt
+#                           ^ source.antt keyword.control.antt
+#                            ^ source.antt
+#                             ^ source.antt keyword.operator.antt
+#                              ^^ source.antt
+#                                ^^^^^^ source.antt keyword.control.antt
+#                                      ^^^^^^^^^ source.antt
+#                                               ^ source.antt keyword.operator.antt
+#                                                ^^^^^^^^^^ source.antt
+>

@@ -1,0 +1,16 @@
+INFO: Analyzed target //sift:sift (12 packages loaded, 340 targets configured).
+INFO: Found 1 target...
+ERROR: /work/rattle/sift/BUILD.bazel:3:16: Proving sift's theorem failed: (Exit 1): rattle failed: error executing ProveTheorem command (from target //sift:sift) bazel-out/k8-opt-exec/bin/compiler/cli/rattle/rattle theorem ...
+error: `small` has goals that its tactic doesn't prove
+ --> sift/src/lib.rt:8:1
+  |
+8 | pub fn small(items: &[u32], limit: u32) -> Vec<u32>
+  | ^
+      kept-initial : { result : List ℕ; }
+    goal loop-x-init, line 11 : kept-initial.result ++ below args.limit args.items.now ≡ below args.limit args.items.now
+
+found 1 error
+Target //sift:sift failed to build
+INFO: Elapsed time: 41.020s, Critical Path: 40.11s
+INFO: 5 processes: 2 internal, 3 linux-sandbox.
+ERROR: Build did NOT complete successfully

@@ -1,0 +1,257 @@
+{
+  "name": "vscode-rattle",
+  "displayName": "Rattle",
+  "description": "Syntax highlighting, snippets and proof checking for Rattle (.rt) and AnTT (.antt).",
+  "version": "0.1.0",
+  "publisher": "ralpberry-labs",
+  "license": "Apache-2.0",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Ralpberry-Labs/rattle.git",
+    "directory": "extras/vscode-rattle"
+  },
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets",
+    "Linters"
+  ],
+  "keywords": [
+    "rattle",
+    "antt",
+    "verification",
+    "proof"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onLanguage:rattle",
+    "onLanguage:antt",
+    "workspaceContains:**/*.rt"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "rattle",
+        "aliases": [
+          "Rattle",
+          "rattle"
+        ],
+        "extensions": [
+          ".rt"
+        ],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "antt",
+        "aliases": [
+          "AnTT",
+          "antt"
+        ],
+        "extensions": [
+          ".antt"
+        ],
+        "configuration": "./antt-language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "rattle",
+        "scopeName": "source.rattle",
+        "path": "./syntaxes/rattle.tmLanguage.json",
+        "embeddedLanguages": {
+          "meta.embedded.block.antt": "antt"
+        }
+      },
+      {
+        "language": "antt",
+        "scopeName": "source.antt",
+        "path": "./syntaxes/antt.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "rattle",
+        "path": "./snippets/rattle.json"
+      },
+      {
+        "language": "antt",
+        "path": "./snippets/antt.json"
+      },
+      {
+        "language": "starlark",
+        "path": "./snippets/bazel.json"
+      },
+      {
+        "language": "bazel",
+        "path": "./snippets/bazel.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "rattle.check",
+        "title": "Check",
+        "category": "Rattle",
+        "icon": "$(play)"
+      },
+      {
+        "command": "rattle.checkOnly",
+        "title": "Check Only Functions Starting With...",
+        "category": "Rattle"
+      },
+      {
+        "command": "rattle.checkFunction",
+        "title": "Check the Function at the Cursor",
+        "category": "Rattle"
+      },
+      {
+        "command": "rattle.showGoals",
+        "title": "Show Open Goals",
+        "category": "Rattle",
+        "icon": "$(list-tree)"
+      },
+      {
+        "command": "rattle.stop",
+        "title": "Stop the Check",
+        "category": "Rattle",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "rattle.clear",
+        "title": "Clear Diagnostics and Goals",
+        "category": "Rattle",
+        "icon": "$(clear-all)"
+      },
+      {
+        "command": "rattle.copyAnswer",
+        "title": "Copy the Declarations to Paste",
+        "category": "Rattle"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "rattle.check",
+          "when": "view == rattleGoals",
+          "group": "navigation@1"
+        },
+        {
+          "command": "rattle.stop",
+          "when": "view == rattleGoals",
+          "group": "navigation@2"
+        },
+        {
+          "command": "rattle.clear",
+          "when": "view == rattleGoals",
+          "group": "navigation@3"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "rattle.check",
+          "when": "resourceLangId == rattle || resourceLangId == antt",
+          "group": "navigation"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "rattle.copyAnswer",
+          "when": "false"
+        }
+      ]
+    },
+    "views": {
+      "explorer": [
+        {
+          "id": "rattleGoals",
+          "name": "Rattle Goals",
+          "icon": "$(target)"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "rattleGoals",
+        "contents": "Open goals and errors from the last check show up here.\n[Rattle: Check](command:rattle.check)"
+      }
+    ],
+    "configuration": {
+      "title": "Rattle",
+      "properties": {
+        "rattle.check.commandTemplate": {
+          "type": "string",
+          "default": "bazel run //${package}:${crate}.dev",
+          "markdownDescription": "The command that `Rattle: Check` runs, from `#rattle.check.cwd#`. `${package}` and `${crate}` come from the nearest `BUILD.bazel` above the file; `${workspaceRoot}`, `${packageDir}`, `${file}` and `${only}` are also replaced. With a prefix set and no `${only}`, ` -- --only PREFIX` is added."
+        },
+        "rattle.check.command": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "A command that replaces `#rattle.check.commandTemplate#` entirely, such as `ssh linux-box 'cd ~/rattle && bazel run //${package}:${crate}.dev'` or `rattle build --unproved src/lib.rt`. The same variables are replaced. Leave empty to use the template."
+        },
+        "rattle.check.only": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "A function-name prefix for `--only`, used by `Rattle: Check` and on save. Empty checks the whole crate."
+        },
+        "rattle.check.crate": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "The crate's rule name, when the nearest `BUILD.bazel` has several rules. Empty picks the first `rattle_library` or `rattle_binary`, else the first rule."
+        },
+        "rattle.check.cwd": {
+          "type": "string",
+          "default": "${workspaceRoot}",
+          "markdownDescription": "Where the command runs. `${workspaceRoot}` is the nearest folder with `MODULE.bazel`, `WORKSPACE` or `REPO.bazel`; `${packageDir}` is the crate's folder."
+        },
+        "rattle.check.runOnSave": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "Run `Rattle: Check` whenever a `.rt` or `.antt` file (or a `.rs` file of a crate with a Rattle rule) is saved. A newer run stops the one before it."
+        },
+        "rattle.check.revealOutput": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show the Rattle output panel on checks that run on save too."
+        },
+        "rattle.check.shell": {
+          "type": "string",
+          "default": "",
+          "description": "The shell that runs the command. Empty uses the system's default shell."
+        },
+        "rattle.check.env": {
+          "type": "object",
+          "default": {},
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Extra environment variables for the command."
+        },
+        "rattle.goals.severity": {
+          "type": "string",
+          "enum": [
+            "error",
+            "warning",
+            "information",
+            "hint",
+            "none"
+          ],
+          "default": "warning",
+          "description": "How each open goal is shown at its line. The function's report itself is always an error."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "npm run test:unit && npm run test:grammar && npm run test:snap",
+    "test:unit": "node --test test/parser.test.js test/extension.test.js",
+    "test:grammar": "vscode-tmgrammar-test -g syntaxes/antt.tmLanguage.json -g syntaxes/rattle.tmLanguage.json \"test/grammar/*.test.rt\"",
+    "test:snap": "vscode-tmgrammar-snap -g syntaxes/antt.tmLanguage.json -g syntaxes/rattle.tmLanguage.json \"test/snap/*.rt\" \"test/snap/*.antt\"",
+    "test:snap:update": "vscode-tmgrammar-snap -g syntaxes/antt.tmLanguage.json -g syntaxes/rattle.tmLanguage.json --updateSnapshot \"test/snap/*.rt\" \"test/snap/*.antt\"",
+    "package": "npx --yes @vscode/vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "vscode-tmgrammar-test": "^0.1.3"
+  }
+}

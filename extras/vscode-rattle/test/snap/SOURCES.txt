@@ -1,0 +1,9 @@
+rattle/tests/programs/vec/vec/src/lib.rt -> test/snap/vec-vec-lib.rt
+rattle/tests/programs/vec/app/src/main.rt -> test/snap/vec-app-main.rt
+rattle/examples/zlib/common/src/bits.rt -> test/snap/zlib-common-bits.rt
+rattle/examples/zlib/inflate/src/header.rt -> test/snap/zlib-inflate-header.rt
+rattle/tests/programs/by_hand/clauses/src/lib.rt -> test/snap/by_hand-clauses-lib.rt
+rattle/tests/programs/separate/a/src/lib.rt -> test/snap/separate-a-lib.rt
+rattle/tests/language/hidden/app/src/branches.rt -> test/snap/hidden-app-branches.rt
+rattle/tests/programs/separate/a/proofs/Lib.antt -> test/snap/separate-a-proofs-Lib.antt
+rattle/tests/programs/vec/app/proofs/Invariants.antt -> test/snap/vec-app-proofs-Invariants.antt

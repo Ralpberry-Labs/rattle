@@ -1,0 +1,198 @@
+>-- Copyright 2026 Anthropic PBC
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.antt comment.line.double-dash.antt
+>-- SPDX-License-Identifier: Apache-2.0
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.antt comment.line.double-dash.antt
+>
+>from RattleGenerated.Prelude use ThisTarget
+#^^^^ source.antt keyword.control.antt
+#    ^ source.antt
+#     ^^^^^^^^^^^^^^^ source.antt entity.name.type.antt
+#                    ^ source.antt
+#                     ^^^^^^^ source.antt entity.name.type.antt
+#                            ^ source.antt
+#                             ^^^ source.antt keyword.control.antt
+#                                ^ source.antt
+#                                 ^^^^^^^^^^ source.antt entity.name.type.antt
+>mod invariants ⦃this_target : ThisTarget⦄ where
+#^^^ source.antt keyword.control.antt
+#   ^^^^^^^^^^^^^^^^^^^^^^^^^ source.antt
+#                            ^ source.antt keyword.operator.antt
+#                             ^ source.antt
+#                              ^^^^^^^^^^ source.antt entity.name.type.antt
+#                                        ^^ source.antt
+#                                          ^^^^^ source.antt keyword.control.antt
+>
+>pub mod Trees
+#^^^ source.antt keyword.control.antt
+#   ^ source.antt
+#    ^^^ source.antt keyword.control.antt
+#       ^ source.antt
+#        ^^^^^ source.antt entity.name.type.antt
+>
+>from Prim.Native.Nat use ℕ, ◌+◌, ◌-◌
+#^^^^ source.antt keyword.control.antt
+#    ^ source.antt
+#     ^^^^ source.antt entity.name.type.antt
+#         ^ source.antt
+#          ^^^^^^ source.antt entity.name.type.antt
+#                ^ source.antt
+#                 ^^^ source.antt entity.name.type.antt
+#                    ^ source.antt
+#                     ^^^ source.antt keyword.control.antt
+#                        ^ source.antt
+#                         ^ source.antt entity.name.type.antt
+#                          ^^ source.antt
+#                            ^^^ source.antt keyword.operator.antt
+#                               ^^ source.antt
+#                                 ^^^ source.antt keyword.operator.antt
+>from Rattle.app.crate.given use impl-Node-sum-given
+#^^^^ source.antt keyword.control.antt
+#    ^ source.antt
+#     ^^^^^^ source.antt entity.name.type.antt
+#           ^^^^^^^^^^^^^^^^^ source.antt
+#                            ^^^ source.antt keyword.control.antt
+#                               ^^^^^^^^^^^^^^^^^^^^^ source.antt
+>from Rattle.app.crate.invariants.Trees use children, size, sum_from
+#^^^^ source.antt keyword.control.antt
+#    ^ source.antt
+#     ^^^^^^ source.antt entity.name.type.antt
+#           ^^^^^^^^^^^^^^^^^^^^^^ source.antt
+#                                 ^^^^^ source.antt entity.name.type.antt
+#                                      ^ source.antt
+#                                       ^^^ source.antt keyword.control.antt
+#                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.antt
+>from Rattle.app.specs use Node, sum
+#^^^^ source.antt keyword.control.antt
+#    ^ source.antt
+#     ^^^^^^ source.antt entity.name.type.antt
+#           ^^^^^^^^^^^ source.antt
+#                      ^^^ source.antt keyword.control.antt
+#                         ^ source.antt
+#                          ^^^^ source.antt entity.name.type.antt
+#                              ^^^^^^ source.antt
+>from RattleOwnership.References use RefValue
+#^^^^ source.antt keyword.control.antt
+#    ^ source.antt
+#     ^^^^^^^^^^^^^^^ source.antt entity.name.type.antt
+#                    ^ source.antt
+#                     ^^^^^^^^^^ source.antt entity.name.type.antt
+#                               ^ source.antt
+#                                ^^^ source.antt keyword.control.antt
+#                                   ^ source.antt
+#                                    ^^^^^^^^ source.antt entity.name.type.antt
+>from native.List use length
+#^^^^ source.antt keyword.control.antt
+#    ^^^^^^^^ source.antt
+#            ^^^^ source.antt entity.name.type.antt
+#                ^ source.antt
+#                 ^^^ source.antt keyword.control.antt
+#                    ^^^^^^^^ source.antt
+>from std.Path use ◌≡◌
+#^^^^ source.antt keyword.control.antt
+#    ^^^^^ source.antt
+#         ^^^^ source.antt entity.name.type.antt
+#             ^ source.antt
+#              ^^^ source.antt keyword.control.antt
+#                 ^ source.antt
+#                  ^^^ source.antt keyword.operator.antt
+>
+>abbrev pub Node-impl-Drop-drop-size : Node → ℕ
+#^^^^^^ source.antt keyword.control.antt
+#      ^ source.antt
+#       ^^^ source.antt keyword.control.antt
+#          ^ source.antt
+#           ^^^^^^^^^^^^^^^^^^^^^^^^ source.antt entity.name.function.antt
+#                                   ^ source.antt
+#                                    ^ source.antt keyword.operator.antt
+#                                     ^ source.antt
+#                                      ^^^^ source.antt entity.name.type.antt
+#                                          ^ source.antt
+#                                           ^ source.antt keyword.operator.antt
+#                                            ^ source.antt
+#                                             ^ source.antt entity.name.type.antt
+>Node-impl-Drop-drop-size = size
+#^^^^^^^^^^^^^^^^^^^^^^^^ source.antt entity.name.type.antt
+#                        ^ source.antt
+#                         ^ source.antt keyword.operator.antt
+#                          ^^^^^^ source.antt
+>
+>abbrev pub impl-Clone-for-Node-clone-size : RefValue Node → ℕ
+#^^^^^^ source.antt keyword.control.antt
+#      ^ source.antt
+#       ^^^ source.antt keyword.control.antt
+#          ^ source.antt
+#           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.antt entity.name.function.antt
+#                                         ^ source.antt
+#                                          ^ source.antt keyword.operator.antt
+#                                           ^ source.antt
+#                                            ^^^^^^^^ source.antt entity.name.type.antt
+#                                                    ^ source.antt
+#                                                     ^^^^ source.antt entity.name.type.antt
+#                                                         ^ source.antt
+#                                                          ^ source.antt keyword.operator.antt
+#                                                           ^ source.antt
+#                                                            ^ source.antt entity.name.type.antt
+>impl-Clone-for-Node-clone-size self = size self.now
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.antt
+#                                    ^ source.antt keyword.operator.antt
+#                                     ^^^^^^^^^^^^^^^ source.antt
+>
+>abbrev pub impl-Node-sum-size : RefValue Node → ℕ
+#^^^^^^ source.antt keyword.control.antt
+#      ^ source.antt
+#       ^^^ source.antt keyword.control.antt
+#          ^ source.antt
+#           ^^^^^^^^^^^^^^^^^^ source.antt entity.name.function.antt
+#                             ^ source.antt
+#                              ^ source.antt keyword.operator.antt
+#                               ^ source.antt
+#                                ^^^^^^^^ source.antt entity.name.type.antt
+#                                        ^ source.antt
+#                                         ^^^^ source.antt entity.name.type.antt
+#                                             ^ source.antt
+#                                              ^ source.antt keyword.operator.antt
+#                                               ^ source.antt
+#                                                ^ source.antt entity.name.type.antt
+>impl-Node-sum-size self = size self.now
+#^^^^^^^^^^^^^^^^^^^^^^^^ source.antt
+#                        ^ source.antt keyword.operator.antt
+#                         ^^^^^^^^^^^^^^^ source.antt
+>
+>abbrev pub impl-Node-sum {𝓁} : impl-Node-sum-given {𝓁, _}
+#^^^^^^ source.antt keyword.control.antt
+#      ^ source.antt
+#       ^^^ source.antt keyword.control.antt
+#          ^ source.antt
+#           ^^^^^^^^^^^^^ source.antt entity.name.function.antt
+#                        ^^^^^^ source.antt
+#                              ^ source.antt keyword.operator.antt
+#                               ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.antt
+#                                                         ^ source.antt keyword.operator.antt
+#                                                          ^^ source.antt
+>impl-Node-sum = record {
+#^^^^^^^^^^^^^^ source.antt
+#              ^ source.antt keyword.operator.antt
+#               ^ source.antt
+#                ^^^^^^ source.antt keyword.control.antt
+#                      ^^^ source.antt
+>  loop-index = λ now. now.total + sum_from now.index (children now.self.now) ≡ sum now.self.now;
+#^^^^^^^^^^^^^ source.antt
+#             ^ source.antt keyword.operator.antt
+#              ^ source.antt
+#               ^ source.antt keyword.control.antt
+#                ^^^^^^^^^^^^^^^^ source.antt
+#                                ^ source.antt keyword.operator.antt
+#                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.antt
+#                                                                             ^ source.antt keyword.operator.antt
+#                                                                              ^^^^^^^^^^^^^^^^^^^ source.antt
+>  loop-index-measure = λ now. length (children now.self) - now.index;
+#^^^^^^^^^^^^^^^^^^^^^ source.antt
+#                     ^ source.antt keyword.operator.antt
+#                      ^ source.antt
+#                       ^ source.antt keyword.control.antt
+#                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.antt
+#                                                         ^ source.antt keyword.operator.antt
+#                                                          ^^^^^^^^^^^^ source.antt
+>}
+#^^ source.antt
+>
